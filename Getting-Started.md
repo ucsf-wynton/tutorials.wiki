@@ -18,3 +18,4 @@
 ## Submitting a job to Wynton
 
 ## Getting Additional Help
+- [Getting Additional Help - wiki page](https://github.com/ucsf-wynton/tutorials/wiki/Getting-Additional-Help)
