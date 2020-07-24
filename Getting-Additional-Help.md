@@ -24,7 +24,7 @@ These are communal forums - feel free to ask questions, answer questions, and pa
 - send email to the Wynton System Administrators and Managers list: [wynton-admin@ucsf.edu](mailto:wynton-admin@ucsf.edu)
 
 ## Slack
-- Slack workspace: <a href="https://ucsf-wynton.slack.com/">https://ucsf-wynton.slack.com</a><br>
+- ucsf-wynton.slack.com workspace: <a href="https://ucsf-wynton.slack.com/">https://ucsf-wynton.slack.com</a><br>
   To join: Go to the <a href="https://join.slack.com/t/ucsf-wynton/signup">Signup page</a> and enter your UCSF email address.
 
 ## ServiceNow
