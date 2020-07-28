@@ -7,6 +7,8 @@
 - [Overview of the different kinds of nodes on Wynton](#overview-of-the-different-kinds-of-nodes-on-wynton) 
 - [A little about Linux environment modules](#a-little-about-linux-environment-modules)
 - [Submitting a job to Wynton](#submitting-a-job-to-wynton)
+- [Interactive sessions on Wynton HPC](#interactive-sessions-on-wynton-hpc)
+- [Troubleshooting tips](#troubleshooting-tips)
 - [Getting Additional Help](#getting-additional-help)
 
 ## Getting a Wynton HPC account
