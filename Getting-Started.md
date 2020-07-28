@@ -8,14 +8,142 @@
 - [Getting Additional Help](#getting-additional-help)
 
 ## Getting a Wynton HPC account
+- Fill out the [Wynton account request form](https://wynton.ucsf.edu/hpc/about/join.html)
+  - note: if you are from Gladstone, make sure you get a UID/GID from IT before fillling out the Wynton account request form.
+    - on the account request form, check the box for Gladstone and also provide your UID/GID
+  - after the form is submitted, the Wynton admins will set up your Wynton HPC account and work with you to make sure you can access the cluster
+- Read the [User Agreement](https://wynton.ucsf.edu/hpc/about/user-agreement.html)
+- If you need to change your password
+  - go to [password change](https://www.cgl.ucsf.edu/admin/chpass.py)
+- For password resets
+    - contact the Wynton admins 
 
-## Logging in to Wynton HPC
+## Connecting to Wynton HPC
+- **ssh**
+  - need an ssh client
+    - Mac
+      - terminal (built-in)
+      - [iTerm2](https://www.iterm2.com)
+    - Linux
+      - terminal (built-in)
+    - Windows
+      - [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/)
+      - [OpenSSH in Windows](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_overview)
+        
+  - Example from the command line.  
+  Replace `<username>` below with your actual Wynton user name
+```sh
+ % ssh <username>@log2.wynton.ucsf.edu
+user@log2.wynton.ucsf.edu's password:
+Last login: Thu Jul 16 17:03:28 2020 
+[wynlog2 ~]$
+```
+
+- **sftp**
+  - Example from the command line.  
+  Replace `<username>` below with your actual Wynton user name
+```sh 
+% sftp <username>@log2.wynton.ucsf.edu
+user@log2.wynton.ucsf.edu's password:
+Connected to log2.wynton.ucsf.edu.
+sftp>
+```
+
+## Scratch space
+  - Global scratch space
+    - mounted as `/wynton/scratch` and is available as a shared directory from all Wynton nodes
+    - If you are copying files that will only be needed temporarily, for example as input to a job, then you have the option of copying them directly to a global scratch space at `/wynton/scratch`. There is 492TiB of space available for this purpose.
+    - /wynton/scratch is _automatically purged after 2 weeks_, but you should go ahead and delete the files when you no longer need them. 
+    - note: it is good practice to first create your own subdirectory here and copy to that location
+```sh
+mkdir /wynton/scratch/my_own_space
+scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
+```
+  - Local scratch space 
+    - mounted as `/scratch`
+    - each node has it's *own* /scratch directory that is not shared with other notes.
+  - [https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html](https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html)
+
+## Linux operating system on Wynton HPC 
+  - Operating system: CentOS 7 Linux
+  - Job scheduler: SGE 8.1.9 (Son of Grid Engine), transitioning to Slurm 
 
 ## Overview of the different kinds of nodes on Wynton
+- **login nodes**
+  - login nodes can be logged into directly
+  - the login node are dedicated solely to very basic tasks such as copying and moving files on the shared file system, submitting jobs, and checking the status on existing jobs
+  - node names
+    - `log1.wynton.ucsf.edu`
+    - `log2.wynton.ucsf.edu`
+    - `log3.wynton.ucsf.edu`
+
+- **development nodes**
+  - cannot log into development nodes directly. They can be accessed from the login nodes
+  - node names
+    - `dev1.wynton.ucsf.edu`
+    - `dev2.wynton.ucsf.edu`
+    - `dev3.wynton.ucsf.edu`
+    - `gpudev1.wynton.ucsf.edu`
+  - validating scripts, prototyping pipelines, compiling software, etc
+  - interactive jobs (Python, R, Matlab)
+- **data transfer node**
+  - like login nodes, the data transfer nodes can be logged into directly
+  - node names
+    - `dt1.wynton.ucsf.edu`
+    - `dt2.wynton.ucsf.edu`  
+  - Data transfer nodes each have 10 Gbps network connections and can be logged into directly like the login nodes. For comparison, the login nodes have 1 Gbps network connections.  
+- **compute nodes**
+  - can not log in to compute nodes directly
+  - the scheduler will send jobs to compute nodes
+  - the majority of compute nodes have Intel processors, a few have AMD
+  - local /scratch 
+    - either hard disk drive (HDD), solid state drive (SSD), or Non-Volitile Memory Express (NVMe) drive
+    - each node has a tiny /tmp (4-8 GiB)
+- **gpu (for GPU computation)**
+  - cannot log in to gpu nodes directly
+  - as of 2019-09-20
+      - 38 GPU nodes with a total of 132 GPUs available to all users
+        - Among these, 31 GPU nodes, with a total of 108 GPUs, were contributed by different research groups
+    - GPU jobs are limited to 2 hours in length when run on GPUs not contributed by the running user's lab. 
+    - Contributors are not limited to 2-hour GPU jobs on nodes they contributed
+    - There is also one GPU development node that is available to all users.
 
 ## A little about Linux environment modules
+  - https://wynton.ucsf.edu/hpc/software/software-modules.html
+  - available module repositories (need to be loaded)
+    - CBI : Repository of software shared by the Computational Biology and Informatics (http://cbi.ucsf.edu) at the UCSF Helen Diller Family Comprehensive Cancer Center.
+    - Sali: Repository of software shared by the UCSF Sali Lab (https://salilab.org/).
+  - A list of the available modules in the CBI and Sali repositories is available at [https://wynton.ucsf.edu/hpc/software/software-repositories.html](https://wynton.ucsf.edu/hpc/software/software-repositories.html)
+      or by using the `module avail` command after loading a module with `module load`
+      To list all the modules in the CBI repository: `module load CBI` followed by `module avail`  
+  - Loading a module use: `module load`  
+    For example to load the R module from the CBI module repository: `module load CBI r`
+  - To see what software modules you have currently loaded use: `module list`
+  - To see what software modules are currently available (in the software repositories you have loaded), use: `module avail`
+  - To disable (“unload”) a previously loaded module.   
+    For example, to unload the R module if it had been loaded previously: `module unload r`
+  - To disable all loaded software modules and repositories: `module purge`
 
-## Submitting a job to Wynton
+## Submitting a job to Wynton (SGE scheduler)
+  - Example job submission
+    `qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge` (replace time, memory and file name with your choices)
+    - `-l h_rt` = maximum runtime (hh:,,:ss or seconds)
+    - `-l mem_free` = maximum memory (`K` for kilobytes, `M` for megabytes, `G` for gigabytes)
+  - _Jobs always run on the compute nodes whether they are submitted from a login node or from a development node._
+
+  - To check on the job
+    - Current status: `qstat` or `qstat -j 191442` (reokace 191442 with the actual SGE job id)
+    - After the job ran successfully: `grep "usage" my_job_sge.0284740` (replace the output file name with the actual output file name)
+    - After a failed job: `tail -100000 /opt/sge/wynton/common/accounting | qacct -f -j 191442` (replace 191442 with the actual SGE job id)
+
+  - Tips on submitting jobs
+    - For intensive jobs during busy times, you can reserve resources for your job as soon as they become available by including this parameter `-R y`
+    - *Compute nodes* do not have access to the internet, i.e., you can not run jobs that include steps like downloading files from online resources.
+    - *Development nodes* DO have access to the internet. 
+    - If your script or pipeline requires access to the internet, consider splitting up the work
+      - run a script on a dev node that retrieves online files and then submits jobs to be run on compute nodes.
+    - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
+    - [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
 
 ## Getting Additional Help
-- [Getting Additional Help - wiki page](https://github.com/ucsf-wynton/tutorials/wiki/Getting-Additional-Help)
+  - [Getting Additional Help - wiki page](https://github.com/ucsf-wynton/tutorials/wiki/Getting-Additional-Help)
