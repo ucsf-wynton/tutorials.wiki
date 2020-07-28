@@ -73,9 +73,11 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
 - Job scheduler: SGE 8.1.9 (Son of Grid Engine), transitioning to Slurm 
 
 ## Overview of the different kinds of nodes on Wynton
+- There are a few different kind of nodes (Linux hosts): login, development, data transfer, compute, gpu compute
 - **login nodes**
   - login nodes can be logged into directly
-  - the login node are dedicated solely to very basic tasks such as copying and moving files on the shared file system, submitting jobs, and checking the status on existing jobs
+  - minimal compute resource
+  - dedicated solely to basic tasks such as copying and moving files on the shared file system, submitting jobs, and checking the status on existing jobs
   - node names
     - `log1.wynton.ucsf.edu`
     - `log2.wynton.ucsf.edu`
@@ -126,7 +128,10 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
 - To disable (“unload”) a previously loaded module. , use: `module unload` 
   For example, to unload the R module if it had been loaded previously: `module unload r`
 - To disable all loaded software modules and repositories: `module purge`
-
+- Other ways of loading software
+  - Centos Software Collections (SCL)
+  - Build the software in your home directory
+  - Use a Singularity container (similar to Docker and Docker container images can be converted to Singularity images)
 ## Submitting a job to Wynton 
 - Wynton uses SGE (Son of Grid Engine) for job scheduling
 - Example SGE job submission
@@ -138,13 +143,19 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - Current status: `qstat` or `qstat -j 191442` (reokace 191442 with the actual SGE job id)
   - After the job ran successfully: `grep "usage" my_job_sge.0284740` (replace the output file name with the actual output file name)
   - After a failed job: `tail -100000 /opt/sge/wynton/common/accounting | qacct -f -j 191442` (replace 191442 with the actual SGE job id)
+- How much memory to request when submitting a job?
+  - With experience and trial & error, you can estimate the memory requirements for various types of jobs
+  - Logs, reports and accountings can help provide clues
+  - Wynton is relatively forgiving on memory estimates
+  - If unsure, try 8GB and then increase/decrease accordingly
 - Tips on submitting jobs
-- For intensive jobs during busy times, you can reserve resources for your job as soon as they become available by including this parameter `-R y`
-- *Compute nodes* do not have access to the internet, i.e., you can not run jobs that include steps like downloading files from online resources.
-- *Development nodes* DO have access to the internet. 
-- If your script or pipeline requires access to the internet, consider splitting up the work
-  - run a script on a dev node that retrieves online files and then submits jobs to be run on compute nodes.
-- Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
+  - For intensive jobs during busy times, you can reserve resources for your job as soon as they become available by including this parameter `-R y`
+  - *Compute nodes* do not have access to the internet, i.e., you can not run jobs that include steps like downloading files from online resources.
+  - *Development nodes* DO have access to the internet. 
+  - If your script or pipeline requires access to the internet, consider splitting up the work
+    - run a script on a dev node that retrieves online files and then submits jobs to be run on compute nodes.
+  - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
+- To check the job queue metrics of the cluster, go to [https://wynton.ucsf.edu/hpc/status/index.html](https://wynton.ucsf.edu/hpc/status/index.html)
 - [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
 
 ## Interactive sessions on Wynton HPC
@@ -160,7 +171,11 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   2\) ssh to a dev node  
   3\) type `R` to enter the R interactive session  
   4\) when done, type `q()` to quit the session  
-
+- Interactive MATLAB session  
+  1\) ssh to a login node  
+  2\) ssh to a dev node  
+  3\) type `module load Sali matlab`  
+  4\) type `matlab`  
 ## Troubleshooting tips
 - Check the job scheduler logs
   - *error log*: unless otherwise specified, this will be in the directory that the job was launched from and the file name will be formatted as the job script name followed by `.e<jobid>`
