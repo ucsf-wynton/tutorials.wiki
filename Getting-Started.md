@@ -65,8 +65,8 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - [https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html](https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html)
 
 ## Linux operating system on Wynton HPC 
-  - Operating system: CentOS 7 Linux
-  - Job scheduler: SGE 8.1.9 (Son of Grid Engine), transitioning to Slurm 
+- Operating system: CentOS 7 Linux
+- Job scheduler: SGE 8.1.9 (Son of Grid Engine), transitioning to Slurm 
 
 ## Overview of the different kinds of nodes on Wynton
 - **login nodes**
@@ -76,7 +76,6 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     - `log1.wynton.ucsf.edu`
     - `log2.wynton.ucsf.edu`
     - `log3.wynton.ucsf.edu`
-
 - **development nodes**
   - cannot log into development nodes directly. They can be accessed from the login nodes
   - node names
@@ -106,13 +105,13 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
         - Among these, 31 GPU nodes, with a total of 108 GPUs, were contributed by different research groups
     - GPU jobs are limited to 2 hours in length when run on GPUs not contributed by the running user's lab. 
     - Contributors are not limited to 2-hour GPU jobs on nodes they contributed
-    - There is also one GPU development node that is available to all users.
+    - There is also one GPU development node that is available to all users
 
 ## A little about Linux environment modules
   - https://wynton.ucsf.edu/hpc/software/software-modules.html
   - available module repositories (need to be loaded)
-    - CBI : Repository of software shared by the Computational Biology and Informatics (http://cbi.ucsf.edu) at the UCSF Helen Diller Family Comprehensive Cancer Center.
-    - Sali: Repository of software shared by the UCSF Sali Lab (https://salilab.org/).
+    - CBI : Repository of software shared by the Computational Biology and Informatics (http://cbi.ucsf.edu) at the UCSF Helen Diller Family Comprehensive Cancer Center
+    - Sali: Repository of software shared by the UCSF Sali Lab
   - A list of the available modules in the CBI and Sali repositories is available at [https://wynton.ucsf.edu/hpc/software/software-repositories.html](https://wynton.ucsf.edu/hpc/software/software-repositories.html)
       or by using the `module avail` command after loading a module with `module load`
       To list all the modules in the CBI repository: `module load CBI` followed by `module avail`  
@@ -120,7 +119,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     For example to load the R module from the CBI module repository: `module load CBI r`
   - To see what software modules you have currently loaded use: `module list`
   - To see what software modules are currently available (in the software repositories you have loaded), use: `module avail`
-  - To disable (“unload”) a previously loaded module.   
+  - To disable (“unload”) a previously loaded module. , use: `module unload` 
     For example, to unload the R module if it had been loaded previously: `module unload r`
   - To disable all loaded software modules and repositories: `module purge`
 
@@ -145,5 +144,24 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
     - [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
 
+## Interactive sessions on Wynton HPC
+- It is currently not possible to request interactive jobs via the scheduler
+- There are dedicated development nodes (dev1, dev2, dev3, gpudev1) that can be used for _short-term interactive development_ such as building software and prototyping scripts before submitting them to the scheduler.
+- Interactive python session  
+  1\) ssh to a login node  
+  2\) ssh to a dev node  
+  3\) type `python3` to enter the Python REPL for an interactive session  
+  4\) when done, type `exit()` to quit session  
+- Interactive R session  
+  1\) ssh to a login node
+  2\) ssh to a dev node
+  3\) type `R` to enter the R interactive session
+  4\) when done, type `q()` to quit the session
+
+## Troubleshooting tips
+- Check the job scheduler logs
+  - *error log*: unless otherwise specified, this will be in the directory that the job was launched from and the file name will be formatted as the job script name followed by `.e<jobid>`
+  - *output log*: unless otherwise specified, this will be in the directory that the job was launched and the file name will be formatted as the job script name followed by `.o<jobid>`. 
+
 ## Getting Additional Help
-  - [Getting Additional Help - wiki page](https://github.com/ucsf-wynton/tutorials/wiki/Getting-Additional-Help)
+- [Getting Additional Help - wiki page](https://github.com/ucsf-wynton/tutorials/wiki/Getting-Additional-Help)
