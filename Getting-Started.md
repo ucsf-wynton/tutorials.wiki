@@ -1,7 +1,9 @@
 # Table of Contents
 
 - [Getting a Wynton HPC Account](#getting-a-wynton-hpc-account) 
-- [Logging in to Wynton HPC](#logging-in-to-wynton-hpc) 
+- [Connecting to Wynton HPC](#connecting-to-wynton-hpc) 
+- [Scratch space](#scratch-space)
+- [Linux operating system on Wynton HPC](#linux-operating-system-on-wynton-hpc)
 - [Overview of the different kinds of nodes on Wynton](#overview-of-the-different-kinds-of-nodes-on-wynton) 
 - [A little about Linux environment modules](#a-little-about-linux-environment-modules)
 - [Submitting a job to Wynton](#submitting-a-job-to-wynton)
@@ -108,41 +110,40 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     - There is also one GPU development node that is available to all users
 
 ## A little about Linux environment modules
-  - https://wynton.ucsf.edu/hpc/software/software-modules.html
-  - available module repositories (need to be loaded)
-    - CBI : Repository of software shared by the Computational Biology and Informatics (http://cbi.ucsf.edu) at the UCSF Helen Diller Family Comprehensive Cancer Center
-    - Sali: Repository of software shared by the UCSF Sali Lab
-  - A list of the available modules in the CBI and Sali repositories is available at [https://wynton.ucsf.edu/hpc/software/software-repositories.html](https://wynton.ucsf.edu/hpc/software/software-repositories.html)
-      or by using the `module avail` command after loading a module with `module load`
-      To list all the modules in the CBI repository: `module load CBI` followed by `module avail`  
-  - Loading a module use: `module load`  
-    For example to load the R module from the CBI module repository: `module load CBI r`
-  - To see what software modules you have currently loaded use: `module list`
-  - To see what software modules are currently available (in the software repositories you have loaded), use: `module avail`
-  - To disable (“unload”) a previously loaded module. , use: `module unload` 
-    For example, to unload the R module if it had been loaded previously: `module unload r`
-  - To disable all loaded software modules and repositories: `module purge`
+- https://wynton.ucsf.edu/hpc/software/software-modules.html
+- available module repositories (need to be loaded)
+  - CBI : Repository of software shared by the Computational Biology and Informatics (http://cbi.ucsf.edu) at the UCSF Helen Diller Family Comprehensive Cancer Center
+  - Sali: Repository of software shared by the UCSF Sali Lab
+- A list of the available modules in the CBI and Sali repositories is available at [https://wynton.ucsf.edu/hpc/software/software-repositories.html](https://wynton.ucsf.edu/hpc/software/software-repositories.html)
+    or by using the `module avail` command after loading a module with `module load`
+    To list all the modules in the CBI repository: `module load CBI` followed by `module avail`  
+- Loading a module use: `module load`  
+  For example to load the R module from the CBI module repository: `module load CBI r`
+- To see what software modules you have currently loaded use: `module list`
+- To see what software modules are currently available (in the software repositories you have loaded), use: `module avail`
+- To disable (“unload”) a previously loaded module. , use: `module unload` 
+  For example, to unload the R module if it had been loaded previously: `module unload r`
+- To disable all loaded software modules and repositories: `module purge`
 
-## Submitting a job to Wynton (SGE scheduler)
-  - Example job submission
-    `qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge` (replace time, memory and file name with your choices)
-    - `-l h_rt` = maximum runtime (hh:,,:ss or seconds)
-    - `-l mem_free` = maximum memory (`K` for kilobytes, `M` for megabytes, `G` for gigabytes)
-  - _Jobs always run on the compute nodes whether they are submitted from a login node or from a development node._
-
-  - To check on the job
-    - Current status: `qstat` or `qstat -j 191442` (reokace 191442 with the actual SGE job id)
-    - After the job ran successfully: `grep "usage" my_job_sge.0284740` (replace the output file name with the actual output file name)
-    - After a failed job: `tail -100000 /opt/sge/wynton/common/accounting | qacct -f -j 191442` (replace 191442 with the actual SGE job id)
-
-  - Tips on submitting jobs
-    - For intensive jobs during busy times, you can reserve resources for your job as soon as they become available by including this parameter `-R y`
-    - *Compute nodes* do not have access to the internet, i.e., you can not run jobs that include steps like downloading files from online resources.
-    - *Development nodes* DO have access to the internet. 
-    - If your script or pipeline requires access to the internet, consider splitting up the work
-      - run a script on a dev node that retrieves online files and then submits jobs to be run on compute nodes.
-    - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
-    - [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
+## Submitting a job to Wynton 
+- Wynton uses SGE (Son of Grid Engine) for job scheduling
+- Example SGE job submission
+  `qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge` (replace time, memory and file name with your choices)
+  - `-l h_rt` = maximum runtime (hh:,,:ss or seconds)
+  - `-l mem_free` = maximum memory (`K` for kilobytes, `M` for megabytes, `G` for gigabytes)
+- _Jobs always run on the compute nodes whether they are submitted from a login node or from a development node._
+- To check on the job
+  - Current status: `qstat` or `qstat -j 191442` (reokace 191442 with the actual SGE job id)
+  - After the job ran successfully: `grep "usage" my_job_sge.0284740` (replace the output file name with the actual output file name)
+  - After a failed job: `tail -100000 /opt/sge/wynton/common/accounting | qacct -f -j 191442` (replace 191442 with the actual SGE job id)
+- Tips on submitting jobs
+- For intensive jobs during busy times, you can reserve resources for your job as soon as they become available by including this parameter `-R y`
+- *Compute nodes* do not have access to the internet, i.e., you can not run jobs that include steps like downloading files from online resources.
+- *Development nodes* DO have access to the internet. 
+- If your script or pipeline requires access to the internet, consider splitting up the work
+  - run a script on a dev node that retrieves online files and then submits jobs to be run on compute nodes.
+- Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
+- [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
 
 ## Interactive sessions on Wynton HPC
 - It is currently not possible to request interactive jobs via the scheduler
