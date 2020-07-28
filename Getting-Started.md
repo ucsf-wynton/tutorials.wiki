@@ -153,10 +153,10 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   3\) type `python3` to enter the Python REPL for an interactive session  
   4\) when done, type `exit()` to quit session  
 - Interactive R session  
-  1\) ssh to a login node
-  2\) ssh to a dev node
-  3\) type `R` to enter the R interactive session
-  4\) when done, type `q()` to quit the session
+  1\) ssh to a login node  
+  2\) ssh to a dev node  
+  3\) type `R` to enter the R interactive session  
+  4\) when done, type `q()` to quit the session  
 
 ## Troubleshooting tips
 - Check the job scheduler logs
