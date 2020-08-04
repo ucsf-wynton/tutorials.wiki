@@ -10,22 +10,30 @@ The FTP connection hostname would be a Wynton transfer node: `dt1.wynton.ucsf.ed
 ## SCP
 By command line, you can transfer files from any machine to your Wynton home directory:
 
-`scp filename.tsv username@dt2.wynton.ucsf.edu:~/`
+```
+scp filename.tsv username@dt2.wynton.ucsf.edu:~/
+```
 
 ## Dropbox
 If you set the sharing permissions on a file (or folder) in Dropbox to allow anyone to view via a link, then copy the link and use wget from Wynton to get a local copy of the file:
 
-`wget "https://www.dropbox.com/s/sdfd89f0a8f9af8/my_file.tsv"` (replace with your file's share link)
+```
+wget "https://www.dropbox.com/s/sdfd89f0a8f9af8/my_file.tsv"
+```
 
-Note: You may want to remove `?dl=0` from the end of the link to preserve the output filename or use the `-o` parameter (see next examples).
+_Note: You may want to remove `?dl=0` from the end of the link to preserve the output filename or use the `-o` parameter (see next examples)._
 
 If you are downloading a directory, note that Dropbox will automatically send it as a `.zip` archive. Here are some examples of downloading and unzipping a directory.wget:
 
-`wget "https://www.dropbox.com/sh/sdfd89f0a8f9af8/aasd0f98sda0f8d9f8sd?dl=1" -o my_folder.zip && unzip my_folder.zip -d my_folder`   (replace with your folder's share link and name)
+```
+wget "https://www.dropbox.com/sh/sdfd89f0a8f9af8/aasd0f98sda0f8d9f8sd?dl=1" -o my_folder.zip && unzip my_folder.zip -d my_folder
+``` 
 
 Using curl, you need to specify `-L` to follow redirects:
 
-`curl -L "https://www.dropbox.com/sh/sdfd89f0a8f9af8/aasd0f98sda0f8d9f8sd?dl=1" -o my_folder.zip && unzip my_folder.zip -d my_folder`
+```
+curl -L "https://www.dropbox.com/sh/sdfd89f0a8f9af8/aasd0f98sda0f8d9f8sd?dl=1" -o my_folder.zip && unzip my_folder.zip -d my_folder
+```
 
 _Note: When downloading a directory, there may be a size limit ~1GB. To get around that, you can manually create a zip or tar.gz archive of the directory and download that as a single file. In some cases, it may help to change `dl=0`  to `dl=1` in the share link before downloading._
 
@@ -35,8 +43,9 @@ If you are copying files that will only be needed temporarily, for example as in
 
 _Note: it is good practice to first create your own subdirectory here and copy to that_
 
-`mkdir /wynton/scracth/my_own_space`
-
-`scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space`
+```
+mkdir /wynton/scracth/my_own_space
+scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
+```
 
 See documentation for more about [local and global scratch spaces](Getting-Started#scratch-space).
