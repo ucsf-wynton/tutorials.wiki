@@ -6,9 +6,9 @@
 | **New to Wynton?** This tutorial gives you a high-level introduction to Wynton's capabilities and features, and directs you to detailed training content for each step. |
 
 # [Protocols](#protocols-1)
-| [Getting Started](#getting-started) | [Software Modules](#software-modules) | [Singularity](#singularity) | [Nextflow Analyses](#nextflow-analyses)  |
+| [The Basics](#the-basics) | [Software Modules](#software-modules) | [Singularity](#singularity) | [Nextflow Analyses](#nextflow-analyses)  |
 | :---: | :---: | :---: | :---: |
-| ![Getting Started](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_plus-square_70_0_f17605_none.png "Getting Started") | ![Software Modules](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_download_70_0_f17605_none.png "Software Modules") | ![Singularity](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_eye_70_0_f17605_none.png "Singularity")| ![Nextflow Analyses](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_gears_70_0_f17605_none.png "Nextflow Analyses") |
+| ![The Basics](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_plus-square_70_0_f17605_none.png "The Basics") | ![Software Modules](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_download_70_0_f17605_none.png "Software Modules") | ![Singularity](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_eye_70_0_f17605_none.png "Singularity")| ![Nextflow Analyses](https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_gears_70_0_f17605_none.png "Nextflow Analyses") |
 | How to use Wynton | Installing collections of commonly used software |  Learning more about Singularity for Wynton | Wide variety of bioinformatic analysis workflows |
 
 # [Presentations](#presentations-1) 
@@ -28,7 +28,7 @@ Please feel free to use, share, copy or adapt any of the training materials you 
 You can produce PDFs of any protocol by simply appending ```?print-pdf``` to the end of the base url ([example](https://ucsf-wynton.github.io/tutorials/presentations/modules/making-tutorials/?print-pdf)) and then print or save as PDF in *landscape* orientation for the best result.
 
 # Protocols
-## Getting Started
+## The Basics
 | [Hello World](https://ucsf-wynton.github.io/tutorials/presentations/modules/hello-world/#/) | 
 | :--- |
 | Provides a basic example of submitting your first job to run on Wynton. |
@@ -51,6 +51,6 @@ Basic introductions to working in the UCSF-Wynton cluster environment. This is a
 
 ### Questions
 
-Contact [Cytoscape Help Desk](https://groups.google.com/forum/#!forum/cytoscape-helpdesk) with any questions about Cytoscape usage. 
+Contact [Wynton Help Desk](mailto:wynton_admin@ucsf.edu) with any questions about Wynton. 
 
 To report any issues with the tutorial content, click "Issues" above and open a new issue.
