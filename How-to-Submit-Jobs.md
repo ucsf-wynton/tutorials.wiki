@@ -23,6 +23,8 @@ qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge
 
 ### Resource Availability
 
+Check the status of Wynton HPC and the availability of compute nodes: [Wynton Status Charts](https://wynton.ucsf.edu/hpc/status/index.html#queues-week)
+
 To check dedicated compute resources...
 
 * Availability of cores for your member.q, e.g., `gladstone`
@@ -33,9 +35,6 @@ qquota -u "*" | grep gladstone
 ```
 beegfs-ctl --getquota --gid gladstone
 ```
-
-Check the status of Wynton HPC and the availability of compute nodes: [Wynton Status Charts](https://wynton.ucsf.edu/hpc/status/index.html#queues-week)
-
 
 ### Scheduling Jobs on Gladstone Clusters
 There are two job schedulers you might come across on Wynton:
