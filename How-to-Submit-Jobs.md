@@ -65,7 +65,7 @@ Job specific commands:
 | Standard out file | -o [file_name] | -o [file_name] |
 | Standard error file | -e [file_name] | -e [file_name] |
 | Combine STDOUT & STDERR files  | -j yes | (use -o without -e) |
-| Copy environment | -V | --export=[ALL | NONE | variables] |
+| Copy environment | -V | --export=[ALL\|NONE\|variables] |
 | Event notification | -m abe | --mail-type=[events] |
 | send notification email | -M [address] | --mail-user=[address] |
 | Job name | -N [name] | --job-name=[name] |
