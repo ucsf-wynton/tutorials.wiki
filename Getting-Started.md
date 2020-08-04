@@ -33,8 +33,8 @@
       - [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/)
       - [OpenSSH in Windows](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_overview)
         
-  - In the example below, replace `<username>` with your actual Wynton user name:
-```sh
+  - In the example below, replace `<username>` with your actual Wynton user name. Type the first line and your password, when prompted:
+```
 ssh <username>@log2.wynton.ucsf.edu
 user@log2.wynton.ucsf.edu's password:
 Last login: Thu Jul 16 17:03:28 2020 
@@ -42,8 +42,8 @@ Last login: Thu Jul 16 17:03:28 2020
 ```
 
 - **sftp**
-  - In the example below, replace `<username>` with your actual Wynton user name:
-```sh 
+  - In the example below, replace `<username>` with your actual Wynton user name. Type the first line and your password, when prompted:
+``` 
 sftp <username>@log2.wynton.ucsf.edu
 user@log2.wynton.ucsf.edu's password:
 Connected to log2.wynton.ucsf.edu.
