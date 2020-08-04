@@ -13,14 +13,13 @@
 
 ## Getting a Wynton HPC account
 - Fill out the [Wynton account request form](https://wynton.ucsf.edu/hpc/about/join.html)
-  - note: if you are from Gladstone, make sure you [get a UID/GID from IT](https://itservicedesk.gladstone.org/helpdesk) before fillling out the Wynton account request form.
-    - on the account request form, check the box for Gladstone and also provide your UID/GID
-  - after the form is submitted, the Wynton admins will set up your Wynton HPC account and work with you to make sure you can access the cluster
+  - _note: if you are from Gladstone, [ask IT for a UID/GID](mailto:it-servicedesk@gladstone.ucsf.edu) and check the box for "Gladstone" in the form_
+- After the form is submitted, the Wynton admins will set up your Wynton HPC account and work with you to make sure you can access the cluster
 - Read the [User Agreement](https://wynton.ucsf.edu/hpc/about/user-agreement.html)
 - If you need to change your password
   - go to [password change](https://www.cgl.ucsf.edu/admin/chpass.py)
 - For password resets
-    - contact the Wynton admins 
+    - [contact the Wynton admins ](mailto:wynton_admin@ucsf.edu)
 
 ## Connecting to Wynton HPC
 - **ssh**
