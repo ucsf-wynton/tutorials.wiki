@@ -74,3 +74,27 @@ Job specific commands:
 | Memory size | -l mem_free=[memory][K\|M\|G] | --mem=[mem][M\|G\|T] OR --mem-per-cpu=[mem][M\|G\|T] |
 | Job dependancy | -hold_jid [job_id \| job_name] | --depend=[state:job_id] |
 | Generic Resources | -l [resource]=[value] | --gres=[resource_spec] |
+
+### Example Submissions
+
+I want to submit a script, "my_script.sh", to the queue "my_lab", requesting 4GB of memory and 10 cores. I expect my job to run for no more than 20 minutes, and I need 5GB of scratch space.
+
+```
+login_server $ qsub my_script.sh
+login_server $ qsub -q my_lab -l mem_free=4g -l h_rt=00:20:00 -l scratch=5g -pe smp 10 my_script.sh
+```
+
+Breaking that down:
+
+* `qsub` = submit jobs
+* `-q my_lab` = selects the specified queue: 'my_lab'
+* `-l [resources]` = specific resources requested, 4G of memory available, 20 minute run time, 5G of /scratch available on node
+* `-pe [Parallel Environment] [Core count]` = requesting 10 cores
+  * _Note: Wynton has multiple parallel environments, read more about them here: https://ucsf-hpc.github.io/wynton/scheduler/submit-jobs.html#parallel-processing-on-a-single-machine_
+* `my_script.sh` = your job
+
+### How to troubleshoot
+
+* Check the **error log**: unless otherwise specified, this will be in your directory you launched your job from and will be formatted as job script name followed by .e<jobid>
+* Check the **output log**: unless otherwise specified, this will be in your directory you launched your job from and will be formatted as job script name followed by .o<jobid>
+* Send an email to [wynton_admin@ucsf.edu](mailto:wynton_admin@ucsf.edu) for quick responses to Wynton questions.
