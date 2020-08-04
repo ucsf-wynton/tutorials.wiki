@@ -1,7 +1,7 @@
 <img src="https://ucsf-wynton.github.io/tutorials/assets/images/wynton_wiki_logo.png" width="350">
 
 # Getting Started
-| <img src="https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_map-marker_50_0_f17605_none.png" width="40"/>[Tour of Wynton](https://ucsf-wynton.github.io/tutorials/presentations/modules/tour-of-cytoscape/#/) | 
+| <img src="https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_map-marker_50_0_f17605_none.png" width="40"/>[Tour of Wynton](https://ucsf-wynton.github.io/tutorials/presentations/modules/tour-of-wynton/#/) | 
 | :--- |
 | **New to Wynton?** This tutorial gives you a high-level introduction to Wynton's capabilities and features, and directs you to detailed training content for each step. |
 
@@ -45,7 +45,7 @@ Basic introductions to working in the UCSF-Wynton cluster environment. This is a
 
 |[Introduction to Wynton Computing](https://ucsf-wynton.github.io/tutorials/presentations/intro-wynton-2020-ucsf.html#/) - University of California at San Francisco, 12 February 2020|
 | :--- |
-| An introduction to Network Biology and how to use Cytoscape. Review of the major applications of network biology; How to finding relevant networks and pathways; Importing your data; Network analyses, layout and visualization; Example workflows. |
+| This workshop will start with basic definitions for computing in a cluster environment, including types of nodes, queues and containers. We will cover how to transfer files, submit jobs and run analyses. Analyses can be simple scripts, pipelines or custom-built containers. |
 
 ***
 
