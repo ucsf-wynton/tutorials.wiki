@@ -23,30 +23,28 @@
 
 ## Connecting to Wynton HPC
 - **ssh**
-  - need an ssh client
+  - Open an ssh client
     - Mac
-      - terminal (built-in)
+      - Terminal (built-in)
       - [iTerm2](https://www.iterm2.com)
     - Linux
-      - terminal (built-in)
+      - Terminal (built-in)
     - Windows
       - [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/)
       - [OpenSSH in Windows](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_overview)
         
-  - Example from the command line.  
-  Replace `<username>` below with your actual Wynton user name
+  - In the example below, replace `<username>` with your actual Wynton user name:
 ```sh
- % ssh <username>@log2.wynton.ucsf.edu
+ssh <username>@log2.wynton.ucsf.edu
 user@log2.wynton.ucsf.edu's password:
 Last login: Thu Jul 16 17:03:28 2020 
 [wynlog2 ~]$
 ```
 
 - **sftp**
-  - Example from the command line.  
-  Replace `<username>` below with your actual Wynton user name
+  - In the example below, replace `<username>` with your actual Wynton user name:
 ```sh 
-% sftp <username>@log2.wynton.ucsf.edu
+sftp <username>@log2.wynton.ucsf.edu
 user@log2.wynton.ucsf.edu's password:
 Connected to log2.wynton.ucsf.edu.
 sftp>
