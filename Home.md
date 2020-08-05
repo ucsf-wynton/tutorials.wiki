@@ -19,7 +19,7 @@
 
 # Join the Community
 ### Share your own Wynton protocol
-Learn how to document your own Wynton protocol using our [Making Wynton Tutorials](https://ucsf-wynton.github.io/tutorials/presentations/modules/making-tutorials/#/) protocol.
+Learn how to document your own Wynton protocol using our [tutorial documentation](https://github.com/ucsf-wynton/tutorials/blob/master/README.md#building).
 
 ### Sharing
 Please feel free to use, share, copy or adapt any of the training materials you find here. They are all implicitly published under the CC0 waiver for maximum reuse potential.
