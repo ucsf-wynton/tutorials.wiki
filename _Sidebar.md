@@ -1,3 +1,3 @@
 ## Documentation
 
-* [Getting Started](Getting_Started)
+* [Getting Started](Getting-Started)
