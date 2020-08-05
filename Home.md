@@ -1,6 +1,5 @@
 <img src="https://ucsf-wynton.github.io/tutorials/assets/images/wynton_wiki_logo.png" width="350">
 
-# Getting Started
 | <img src="https://ucsf-wynton.github.io/tutorials/assets/images/font-awesome_4-7-0_map-marker_50_0_f17605_none.png" width="40"/>[Tour of Wynton](https://ucsf-wynton.github.io/tutorials/presentations/modules/tour-of-wynton/#/) | 
 | :--- |
 | **New to Wynton?** This tutorial gives you a high-level introduction to Wynton's capabilities and features, and directs you to detailed training content for each step. |
