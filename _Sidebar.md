@@ -1,5 +1,4 @@
-## Documentation
-
+# Documentation
 * [Getting Started](Getting-Started)
 * [How to Move Files](How-to-Move-Files)
 * [How to Submit Jobs](How-to-Submit-Jobs)
