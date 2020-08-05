@@ -55,5 +55,8 @@ _**Pro-tips:**_
 * Review the execution_report.html to determine the necessary max_memory value for your analysis.
 * You may want to use screen or tmux to manage longer runs.
 
+## ATAC-seq
+Coming soon...
+
 ## Other analyses
 * See other nextflow pipelines: https://nf-co.re/pipelines
