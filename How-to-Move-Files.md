@@ -39,7 +39,7 @@ _Note: When downloading a directory, there may be a size limit ~1GB. To get arou
 
 ## Download files via SFTP
 
-If you are copying files from an SFTP server, e.g., sequencing files from UCSF's Cat Core, log in to a Wynton data transfer node. Then, login to sftp as follows:
+If you are copying files from an SFTP server, e.g., sequencing files from UCSF's CAT Core, log in to a Wynton data transfer node. Then, login to sftp as follows:
 
 ```
 $ sftp username@fastq.ucsf.edu
