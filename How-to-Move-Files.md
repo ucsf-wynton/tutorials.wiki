@@ -42,7 +42,7 @@ _Note: When downloading a directory, there may be a size limit ~1GB. To get arou
 If you are copying files from an SFTP server, e.g., sequencing files from UCSF's CAT Core, log in to a Wynton data transfer node. Then, login to sftp as follows:
 
 ```
-$ sftp username@fastq.ucsf.edu
+sftp username@fastq.ucsf.edu
 ```
 
 Next, navigate to the directory where the files you want to copy are located. Finally, to copy them to your current directory on Wynton login node (the location from which you logged in to sftp), use the following command.
