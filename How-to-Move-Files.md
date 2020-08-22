@@ -7,11 +7,11 @@ If you prefer a GUI tool, you can use any number of FTP client apps to transfer 
 
 The FTP connection hostname would be a Wynton transfer node: `dt1.wynton.ucsf.edu`  or `dt2.wynton.ucsf.edu`.
 
-## SCP
+## RSYNC
 By command line, you can transfer files from any machine to your Wynton home directory:
 
 ```
-scp filename.tsv username@dt2.wynton.ucsf.edu:~/
+rsync filename.tsv username@dt2.wynton.ucsf.edu:~/
 ```
 
 ## Dropbox
