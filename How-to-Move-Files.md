@@ -48,4 +48,18 @@ mkdir /wynton/scracth/my_own_space
 scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
 ```
 
+## Download files via SFTP
+
+If you are copying files from an SFTP server, e.g., sequencing files from UCSF's Cat Core, log in to a Wynton data transfer node. Then, login to sftp as follows:
+
+```
+$ sftp username@fastq.ucsf.edu
+```
+
+Next, navigate to the directory the files you want to copy are located. Finally, to copy them to your current directory on Wynton login node (the location from which you logged in to sftp), use the following command.
+
+```
+get -r *
+```
+
 See documentation for more about [local and global scratch spaces](Getting-Started#scratch-space).
