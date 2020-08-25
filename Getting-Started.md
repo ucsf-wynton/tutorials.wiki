@@ -129,15 +129,16 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - Centos Software Collections (SCL)
   - Build the software in your home directory
   - Use a Singularity container (similar to Docker and Docker container images can be converted to Singularity images)
+
 ## Submitting a job to Wynton 
 - Wynton uses SGE (Son of Grid Engine) for job scheduling
 - Example SGE job submission
   `qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge` (replace time, memory and file name with your choices)
-  - `-l h_rt` = maximum runtime (hh:,,:ss or seconds)
+  - `-l h_rt` = maximum runtime (hh:mm:ss or seconds)
   - `-l mem_free` = maximum memory (`K` for kilobytes, `M` for megabytes, `G` for gigabytes)
 - _Jobs always run on the compute nodes whether they are submitted from a login node or from a development node._
 - To check on the job
-  - Current status: `qstat` or `qstat -j 191442` (reokace 191442 with the actual SGE job id)
+  - Current status: `qstat` or `qstat -j 191442` (replace 191442 with the actual SGE job id)
   - After the job ran successfully: `grep "usage" my_job_sge.0284740` (replace the output file name with the actual output file name)
   - After a failed job: `tail -100000 /opt/sge/wynton/common/accounting | qacct -f -j 191442` (replace 191442 with the actual SGE job id)
 - How much memory to request when submitting a job?
@@ -173,6 +174,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   2\) ssh to a dev node  
   3\) type `module load Sali matlab`  
   4\) type `matlab`  
+
 ## Troubleshooting tips
 - Check the job scheduler logs
   - *error log*: unless otherwise specified, this will be in the directory that the job was launched from and the file name will be formatted as the job script name followed by `.e<jobid>`
