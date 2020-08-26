@@ -179,7 +179,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
 ## Best Practices
 - backup your data if it is important
 - login nodes (or dev nodes) to submit batch jobs to the cluster, dev nodes for interactive work
-- use local scratch for stating data and computations
+- use local scratch for staging data and computations
 - If using conda environments in Anaconda Python, this is best done inside a Singularity container
 - X2Go has better performance than X-forwarding
 
