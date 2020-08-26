@@ -8,6 +8,7 @@
 - [A little about Linux environment modules](#a-little-about-linux-environment-modules)
 - [Submitting a job to Wynton](#submitting-a-job-to-wynton)
 - [Interactive sessions on Wynton HPC](#interactive-sessions-on-wynton-hpc)
+- [Best practices](#best-practices)
 - [Troubleshooting tips](#troubleshooting-tips)
 - [Getting Additional Help](#getting-additional-help)
 
@@ -174,6 +175,13 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   2\) ssh to a dev node  
   3\) type `module load Sali matlab`  
   4\) type `matlab`  
+
+## Best Practices
+- backup your data if it is important
+- login nodes (or dev nodes) to submit batch jobs to the cluster, dev nodes for interactive work
+- use local scratch for stating data and computations
+- If using conda environments in Anaconda Python, this is best done inside a Singularity container
+- X2Go has better performance than X-forwarding
 
 ## Troubleshooting tips
 - Check the job scheduler logs
