@@ -2,7 +2,7 @@
 
 - [Getting a Wynton HPC Account](#getting-a-wynton-hpc-account) 
 - [Connecting to Wynton HPC](#connecting-to-wynton-hpc) 
-- [Scratch space](#scratch-space)
+- [Storage](#storage)
 - [Linux operating system on Wynton HPC](#linux-operating-system-on-wynton-hpc)
 - [Overview of the different kinds of nodes on Wynton](#overview-of-the-different-kinds-of-nodes-on-wynton) 
 - [A little about Linux environment modules](#a-little-about-linux-environment-modules)
@@ -51,7 +51,16 @@ Connected to log2.wynton.ucsf.edu.
 sftp>
 ```
 
-## Scratch space
+## Storage
+  - BeeGFS is the parallel file system used by Wynton. It is optimized for HPC
+  - home directory
+    - mounted under `/wynton/home`
+    - quota = 500GiB
+  - group directory
+    - mounted under `/wynton/group`
+    - to check quota for group members `beegfs-ctl --getquota --git <group>`
+  - no backups are made in either home or group directories
+    - if the data is important, remember to back it up
   - Global scratch space
     - mounted as `/wynton/scratch` and is available as a shared directory from all Wynton nodes
     - If you are copying files that will only be needed temporarily, for example as input to a job, then you have the option of copying them directly to a global scratch space at `/wynton/scratch`. There is 492TiB of space available for this purpose.
@@ -65,7 +74,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     - mounted as `/scratch`
     - each node has it's *own* /scratch directory that is not shared with other notes.
     - it is good practice to create a directory under /scratch to write to
-  - [https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html](https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html)
+    - [https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html](https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html)
 
 ## Linux operating system on Wynton HPC 
 - Operating system: CentOS 7 Linux
@@ -95,7 +104,9 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - node names
     - `dt1.wynton.ucsf.edu`
     - `dt2.wynton.ucsf.edu`  
-  - Data transfer nodes each have 10 Gbps network connections and can be logged into directly like the login nodes. For comparison, the login nodes have 1 Gbps network connections.  
+  - have access to the outside internet
+  - data transfer nodes each have 10 Gbps network connections and can be logged into directly like the login nodes. For comparison, the login nodes have 1 Gbps network connections
+  - for large transfers, making use of Globus would be the preferred transfer method  
 - **compute nodes**
   - can not log in to compute nodes directly
   - the scheduler will send jobs to compute nodes
