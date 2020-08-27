@@ -165,7 +165,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - *Development nodes* DO have access to the internet. 
   - If your script or pipeline requires access to the internet, consider splitting up the work
     - run a script on a dev node that retrieves online files and then submits jobs to be run on compute nodes.
-  - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes.
+  - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes
 - To check the job queue metrics of the cluster, go to [https://wynton.ucsf.edu/hpc/status/index.html](https://wynton.ucsf.edu/hpc/status/index.html)
 - [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
 
@@ -187,6 +187,10 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   2\) ssh to a dev node  
   3\) type `module load Sali matlab`  
   4\) type `matlab`  
+- GUI apps / X-Windows / X2Go
+  - X2Go is accelerated remote desktop software
+  - It should be significantly faster than using X Windows tunneled through ssh
+  - To use X2Go on Wynton one will need to install the X2Go client on their computer
 
 ## Best Practices
 - backup your data if it is important
