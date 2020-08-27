@@ -64,6 +64,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - Local scratch space 
     - mounted as `/scratch`
     - each node has it's *own* /scratch directory that is not shared with other notes.
+    - it is good practice to create a directory under /scratch to write to
   - [https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html](https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html)
 
 ## Linux operating system on Wynton HPC 
