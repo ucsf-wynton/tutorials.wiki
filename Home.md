@@ -28,9 +28,9 @@ You can produce PDFs of any protocol by simply appending ```?print-pdf``` to the
 
 # Protocols
 ## The Basics
-| [Hello World](https://ucsf-wynton.github.io/tutorials/presentations/modules/hello-world/#/) | 
+| [Getting Started](https://ucsf-wynton.github.io/tutorials/presentations/modules/getting-started-on-wynton/#/) | 
 | :--- |
-| Provides a basic example of submitting your first job to run on Wynton. |
+| Provides and introduction with examples for submitting your first job to run on Wynton. |
 
 ## Software Modules
 
