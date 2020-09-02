@@ -89,7 +89,6 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - node names
     - `log1.wynton.ucsf.edu`
     - `log2.wynton.ucsf.edu`
-    - `log3.wynton.ucsf.edu`
 - **development nodes**
   - cannot log into development nodes directly. They can be accessed from the login nodes
   - node names
