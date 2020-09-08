@@ -9,6 +9,7 @@
 - [Submitting a job to Wynton](#submitting-a-job-to-wynton)
 - [Interactive sessions on Wynton HPC](#interactive-sessions-on-wynton-hpc)
 - [Parallel jobs](#parallel-jobs)
+- [GPU scheduling](#gpu-scheduling)
 - [Best practices](#best-practices)
 - [Troubleshooting tips](#troubleshooting-tips)
 - [Getting Additional Help](#getting-additional-help)
@@ -189,6 +190,12 @@ Notes on the example
 - In the above example, the '-a' flag tells blastall the number of processors it should use.
 - $NSLOTS is the number of slots requested for the parallel environment
 - more information on parallel and MPI jobs, https://salilab.org/qb3cluster/Parallel_jobs
+
+## GPU scheduling
+- Compiling GPU applications
+  - The CUDA Toolkit is installed on the development nodes
+  - Several versions of CUDA are available via software modules. To see the currently available versions, run the command: `module avail cuda`
+- more information on GPU jobs, [https://wynton.ucsf.edu/hpc/scheduler/gpu.html](https://wynton.ucsf.edu/hpc/scheduler/gpu.html)
 
 ## Interactive sessions on Wynton HPC
 - It is currently not possible to request interactive jobs via the scheduler
