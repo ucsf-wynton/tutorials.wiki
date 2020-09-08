@@ -215,6 +215,9 @@ Notes on the example
   2\) ssh to a dev node  
   3\) type `module load Sali matlab`  
   4\) type `matlab`  
+
+More information on working with MATLAB, [https://wynton.ucsf.edu/hpc/howto/matlab.html](https://wynton.ucsf.edu/hpc/howto/matlab.html)
+
 - GUI apps / X-Windows / X2Go
   - X2Go is accelerated remote desktop software
   - It should be significantly faster than using X Windows tunneled through ssh
