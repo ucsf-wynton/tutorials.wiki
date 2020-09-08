@@ -222,6 +222,7 @@ Notes on the example
 
 ## Best Practices
 - backup your data if it is important
+- 
 - login nodes (or dev nodes) to submit batch jobs to the cluster, dev nodes for interactive work
 - use local scratch for staging data and computations
 - If using conda environments in Anaconda Python, this is best done inside a Singularity container
