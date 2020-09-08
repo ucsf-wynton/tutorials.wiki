@@ -8,6 +8,7 @@
 - [A little about Linux environment modules](#a-little-about-linux-environment-modules)
 - [Submitting a job to Wynton](#submitting-a-job-to-wynton)
 - [Interactive sessions on Wynton HPC](#interactive-sessions-on-wynton-hpc)
+- [Parallel jobs](#parallel-jobs)
 - [Best practices](#best-practices)
 - [Troubleshooting tips](#troubleshooting-tips)
 - [Getting Additional Help](#getting-additional-help)
@@ -167,6 +168,25 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - Also cron jobs can be run on a dev node to periodically download files separate from compute-heavy jobs that can be submitted to compute nodes
 - To check the job queue metrics of the cluster, go to [https://wynton.ucsf.edu/hpc/status/index.html](https://wynton.ucsf.edu/hpc/status/index.html)
 - [https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html](https://wynton.ucsf.edu/hpc/scheduler/submit-jobs.html)
+
+## Parallel jobs
+- A parallel environment for multithreaded (SMP) jobs is available for use on the cluster
+- This environment must be used for all multithreaded jobs. Such jobs not running in this PE are subject to being killed by the cluster systems administrator without warning.
+- Example submission for a parallel BLAST job
+```
+#
+#$ -S /bin/bash
+#$ -l arch=linux-x64    # Specify architecture, required
+#$ -l mem_free=1G       # Memory usage, required.  Note that this is per slot
+#$ -pe smp 2            # Specify parallel environment and number of slots, required
+#$ -R yes               # SGE host reservation, highly recommended
+#$ -cwd                 # Current working directory
+
+blastall -p blastp -d nr -i in.txt -o out.txt -a $NSLOTS
+```
+Notes on the example
+- In the above example, the '-a' flag tells blastall the number of processors it should use.
+- $NSLOTS is the number of slots requested for the parallel environment
 
 ## Interactive sessions on Wynton HPC
 - It is currently not possible to request interactive jobs via the scheduler
