@@ -174,6 +174,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
 - This environment must be used for all multithreaded jobs. Such jobs not running in this PE are subject to being killed by the cluster systems administrator without warning.
 - Example submission for a parallel BLAST job
 ```
+#!/bin/bash
 #
 #$ -S /bin/bash
 #$ -l arch=linux-x64    # Specify architecture, required
