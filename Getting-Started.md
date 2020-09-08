@@ -188,6 +188,7 @@ blastall -p blastp -d nr -i in.txt -o out.txt -a $NSLOTS
 Notes on the example
 - In the above example, the '-a' flag tells blastall the number of processors it should use.
 - $NSLOTS is the number of slots requested for the parallel environment
+- more information on parallel and MPI jobs, https://salilab.org/qb3cluster/Parallel_jobs
 
 ## Interactive sessions on Wynton HPC
 - It is currently not possible to request interactive jobs via the scheduler
