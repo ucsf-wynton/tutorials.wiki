@@ -63,12 +63,13 @@ sftp>
 
 ## Linux operating system on Wynton HPC 
 - Wynton HPC runs the Linux operating system, specifically CentOS 7 Linux
+- Becoming comfortable using the Linux command line and the bash "shell" are very useful skills to interact with the Wynton HPC environment
 
 ## Storage
   - BeeGFS is the parallel file system used by Wynton. It is optimized for HPC
   - home directory
-    - mounted under `/wynton/home`
-    - quota = 500GiB
+    - mounted under `/wynton/home` 
+    - user home directory quotas are 500GiB
   - group directory
     - mounted under `/wynton/group`
     - to check quota for group members `beegfs-ctl --getquota --git <group>`
