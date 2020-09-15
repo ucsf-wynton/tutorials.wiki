@@ -26,7 +26,7 @@
 
 ## Connecting to Wynton HPC
 - **ssh**
-  - Open an ssh client
+  - Open an ssh client. An ssh client is already installed if you are using OS X or Linux. On Windows you might need to download an ssh client application.
     - Mac
       - Terminal (built-in)
       - [iTerm2](https://www.iterm2.com)
@@ -34,24 +34,35 @@
       - Terminal (built-in)
     - Windows
       - [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/)
+      - [MobaXterm](https://mobaxterm.mobatek.net/)
       - [OpenSSH in Windows](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_overview)
         
-  - In the example below, replace `<username>` with your actual Wynton user name. Type the first line and your password, when prompted:
+  - In the example below, replace `alice` with your actual Wynton user name. Type the first line and your password, when prompted:
 ```
-ssh <username>@log2.wynton.ucsf.edu
-user@log2.wynton.ucsf.edu's password:
+ssh alice@log2.wynton.ucsf.edu
+alice@log2.wynton.ucsf.edu's password:
 Last login: Thu Jul 16 17:03:28 2020 
 [wynlog2 ~]$
 ```
 
 - **sftp**
-  - In the example below, replace `<username>` with your actual Wynton user name. Type the first line and your password, when prompted:
+  - sftp is a common method used to transfer files between 2 computers. If you are using OS X or Linux, an sftp client application is already installed. Under Windows, you might need to download an additional application.
+
+  - In the example below, replace `alice` with your actual Wynton user name. Type the first line and your password, when prompted:
 ``` 
-sftp <username>@log2.wynton.ucsf.edu
-user@log2.wynton.ucsf.edu's password:
+sftp alice@log2.wynton.ucsf.edu
+alice@log2.wynton.ucsf.edu's password:
 Connected to log2.wynton.ucsf.edu.
 sftp>
 ```
+
+- **Troubleshooting logging in to Wynton HPC**
+  - If you have difficulty connecting, make sure you have received confirmation that your account has been created and the username you are using is correct. 
+  - Make sure the server hostname you are connecting to is correct. You can only log into the Wynton login nodes or the data transfers directly from the outside. 
+  - If your password needs to be reset, please contact the Wynton system administrators.
+
+## Linux operating system on Wynton HPC 
+- Wynton HPC runs the Linux operating system, specifically CentOS 7 Linux
 
 ## Storage
   - BeeGFS is the parallel file system used by Wynton. It is optimized for HPC
@@ -77,10 +88,6 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     - each node has it's *own* /scratch directory that is not shared with other notes.
     - it is good practice to create a directory under /scratch to write to
     - [https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html](https://wynton.ucsf.edu/hpc/scheduler/using-local-scratch.html)
-
-## Linux operating system on Wynton HPC 
-- Operating system: CentOS 7 Linux
-- Job scheduler: SGE 8.1.9 (Son of Grid Engine), transitioning to Slurm 
 
 ## Overview of the different kinds of nodes on Wynton
 - There are a few different kind of nodes (Linux hosts): login, development, data transfer, compute, gpu compute
@@ -145,9 +152,11 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - Use a Singularity container (similar to Docker and Docker container images can be converted to Singularity images)
 
 ## Submitting a job to Wynton 
-- Wynton uses SGE (Son of Grid Engine) for job scheduling
+- The current job scheduler used is SGE 8.1.9 (Son of Grid Engine), transitioning to the Slurm job scheduler 
+- The scheduler coordinates distributing jobs, which get submitted as batch scripts, to the compute nodes of the cluster
 - Example SGE job submission
   `qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge` (replace time, memory and file name with your choices)
+  - `my_job.sge` = the batch script file to be submitted
   - `-l h_rt` = maximum runtime (hh:mm:ss or seconds)
   - `-l mem_free` = maximum memory (`K` for kilobytes, `M` for megabytes, `G` for gigabytes)
 - _Jobs always run on the compute nodes whether they are submitted from a login node or from a development node._
