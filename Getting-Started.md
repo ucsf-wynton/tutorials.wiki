@@ -165,7 +165,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - Use a Singularity container (similar to Docker and Docker container images can be converted to Singularity images)
 
 ## Submitting a job to Wynton 
-- The current job scheduler used is SGE 8.1.9 (Son of Grid Engine), transitioning to the Slurm job scheduler 
+- The current job scheduler used is SGE 8.1.9 (Son of Grid Engine), however Wynton will be transitioning to the Slurm job scheduler in Q4 2020
 - The scheduler coordinates distributing jobs, which get submitted as batch scripts, to the compute nodes of the cluster
 - Example SGE job submission
   `qsub -l h_rt=00:01:00 -l mem_free=1G my_job.sge` (replace time, memory and file name with your choices)
