@@ -57,7 +57,7 @@ Connected to log2.wynton.ucsf.edu.
 sftp>
 ```
 
-[https://github.com/ucsf-wynton/tutorials/wiki/How-to-Move-Files](Wiki - How to move files)
+  - For more information on how to transfer files on Wynton see [Wiki - How to move files](https://github.com/ucsf-wynton/tutorials/wiki/How-to-Move-Files)
 
 - **Troubleshooting logging in to Wynton HPC**
   - If you have difficulty connecting, make sure you have received confirmation that your account has been created and the username you are using is correct. 
@@ -69,9 +69,8 @@ sftp>
 - Becoming comfortable using the Linux command line and the bash "shell" are very useful skills to interact with the Wynton HPC environment
 
 ## Using the Linux command line
-- A good intro to using the Linux command line is available at [https://swcarpentry.github.io/shell-novice/](Software Carpentry - The Unix Shell)
-- [https://courses.ucsf.edu/course/view.php?id=5327#section-5](Video recording of Software Carpentry - The Unix Shell) (UCSF login required) [running time 2:17:48] by Geoffrey Boushey at UCSF, a member of the Library's Data Science Initiative team.
-  - Topics covered in the 2 hour recording include
+- A good intro to using the Linux command line is available at [Software Carpentry - The Unix Shell](https://swcarpentry.github.io/shell-novice/)
+- [Video recording of Software Carpentry - The Unix Shell](https://courses.ucsf.edu/course/view.php?id=5327#section-5) (UCSF login required) [running time 2:17:48] by Geoffrey Boushey at UCSF, a member of the Library's Data Science Initiative team.  - Topics covered in the 2 hour recording include
     - Introducing the Shell
     - Navigating Files and Directories
     - Working with Files and Directories
