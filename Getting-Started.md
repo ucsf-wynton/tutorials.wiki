@@ -70,7 +70,8 @@ sftp>
 
 ## Using the Linux command line
 - A good intro to using the Linux command line is available at [Software Carpentry - The Unix Shell](https://swcarpentry.github.io/shell-novice/)
-- [Video recording of Software Carpentry - The Unix Shell](https://courses.ucsf.edu/course/view.php?id=5327#section-5) (UCSF login required) [running time 2:17:48] by Geoffrey Boushey at UCSF, a member of the Library's Data Science Initiative team.  - Topics covered in the 2 hour recording include
+- [Video recording of Software Carpentry - The Unix Shell](https://courses.ucsf.edu/course/view.php?id=5327#section-5) (UCSF login required) [running time 2:17:48] by Geoffrey Boushey at UCSF, a member of the Library's Data Science Initiative team
+  - Topics covered in the 2 hour recording include
     - Introducing the Shell
     - Navigating Files and Directories
     - Working with Files and Directories
