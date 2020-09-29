@@ -2,8 +2,9 @@
 
 - [Getting a Wynton HPC Account](#getting-a-wynton-hpc-account) 
 - [Connecting to Wynton HPC](#connecting-to-wynton-hpc) 
-- [Storage](#storage)
 - [Linux operating system on Wynton HPC](#linux-operating-system-on-wynton-hpc)
+- [Using the Linux command line](#using-the-linux-command-line)
+- [Storage](#storage)
 - [Overview of the different kinds of nodes on Wynton](#overview-of-the-different-kinds-of-nodes-on-wynton) 
 - [A little about Linux environment modules](#a-little-about-linux-environment-modules)
 - [Submitting a job to Wynton](#submitting-a-job-to-wynton)
@@ -39,10 +40,10 @@
         
   - In the example below, replace `alice` with your actual Wynton user name. Type the first line and your password, when prompted:
 ```
-ssh alice@log2.wynton.ucsf.edu
+{local}$ ssh alice@log2.wynton.ucsf.edu
 alice@log2.wynton.ucsf.edu's password:
 Last login: Thu Jul 16 17:03:28 2020 
-[wynlog2 ~]$
+[alice@wynlog2 ~]$
 ```
 
 - **sftp**
@@ -50,11 +51,13 @@ Last login: Thu Jul 16 17:03:28 2020
 
   - In the example below, replace `alice` with your actual Wynton user name. Type the first line and your password, when prompted:
 ``` 
-sftp alice@log2.wynton.ucsf.edu
+{local}$ sftp alice@log2.wynton.ucsf.edu
 alice@log2.wynton.ucsf.edu's password:
 Connected to log2.wynton.ucsf.edu.
 sftp>
 ```
+
+[https://github.com/ucsf-wynton/tutorials/wiki/How-to-Move-Files](Wiki - How to move files)
 
 - **Troubleshooting logging in to Wynton HPC**
   - If you have difficulty connecting, make sure you have received confirmation that your account has been created and the username you are using is correct. 
@@ -65,6 +68,15 @@ sftp>
 - Wynton HPC runs the Linux operating system, specifically CentOS 7 Linux
 - Becoming comfortable using the Linux command line and the bash "shell" are very useful skills to interact with the Wynton HPC environment
 
+## Using the Linux command line
+- A good intro to using the Linux command line is available at [https://swcarpentry.github.io/shell-novice/](Software Carpentry - The Unix Shell)
+- [https://courses.ucsf.edu/course/view.php?id=5327#section-5](Video recording of Software Carpentry - The Unix Shell) (UCSF login required) [running time 2:17:48] by Geoffrey Boushey at UCSF, a member of the Library's Data Science Initiative team.
+  - Topics covered in the 2 hour recording include
+    - Introducing the Shell
+    - Navigating Files and Directories
+    - Working with Files and Directories
+    - Finding things
+  
 ## Storage
   - BeeGFS is the parallel file system used by Wynton. It is optimized for HPC
   - home directory
@@ -226,7 +238,10 @@ Notes on the example
   3\) type `module load Sali matlab`  
   4\) type `matlab`  
 
-More information on working with MATLAB, [https://wynton.ucsf.edu/hpc/howto/matlab.html](https://wynton.ucsf.edu/hpc/howto/matlab.html)
+More information on working with 
+- Python, [https://wynton.ucsf.edu/hpc/howto/python.html](https://wynton.ucsf.edu/hpc/howto/python.html)
+- MATLAB, [https://wynton.ucsf.edu/hpc/howto/matlab.html](https://wynton.ucsf.edu/hpc/howto/matlab.html)
+- R, [https://wynton.ucsf.edu/hpc/howto/r.html](https://wynton.ucsf.edu/hpc/howto/r.html)
 
 - GUI apps / X-Windows / X2Go
   - X2Go is accelerated remote desktop software
@@ -234,12 +249,13 @@ More information on working with MATLAB, [https://wynton.ucsf.edu/hpc/howto/matl
   - To use X2Go on Wynton one will need to install the X2Go client on their computer
 
 ## Best Practices
-- backup your data if it is important
-- 
-- login nodes (or dev nodes) to submit batch jobs to the cluster, dev nodes for interactive work
-- use local scratch for staging data and computations
+- Backup your data if it is important
+- Login nodes (or dev nodes) to submit batch jobs to the cluster, dev nodes for interactive work
+- Use local scratch for staging data and computations
 - If using conda environments in Anaconda Python, this is best done inside a Singularity container
-- X2Go has better performance than X-forwarding
+- If writing many files to the file system, for example 1000's or more, avoid writing all the files to a single directory. 
+  - instead, spread out the files into a number of different directories for better performance
+- For interactively using GUI applications, using X2Go will have better performance than X-forwarding
 
 ## Troubleshooting tips
 - Check the job scheduler logs
