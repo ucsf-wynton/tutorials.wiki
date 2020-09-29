@@ -154,15 +154,18 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
     To list all the modules in the CBI repository: `module load CBI` followed by `module avail`  
 - Loading a module use: `module load`  
   For example to load the R module from the CBI module repository: `module load CBI r`
+- To see what gets set when a module is loaded use: `module show`
+  For example, to see what gets set when the mpi module is loaded: `module show mpi`
 - To see what software modules you have currently loaded use: `module list`
 - To see what software modules are currently available (in the software repositories you have loaded), use: `module avail`
 - To disable (“unload”) a previously loaded module. , use: `module unload` 
   For example, to unload the R module if it had been loaded previously: `module unload r`
 - To disable all loaded software modules and repositories: `module purge`
 - Other ways of loading software
-  - Centos Software Collections (SCL)
+  - [Centos Software Collections (SCL)](https://wynton.ucsf.edu/hpc/software/scl.html)
   - Build the software in your home directory
   - Use a Singularity container (similar to Docker and Docker container images can be converted to Singularity images)
+    - [https://wynton.ucsf.edu/hpc/software/singularity.html](https://wynton.ucsf.edu/hpc/software/singularity.html)
 
 ## Submitting a job to Wynton 
 - The current job scheduler used is SGE 8.1.9 (Son of Grid Engine), however Wynton will be transitioning to the Slurm job scheduler in Q4 2020
