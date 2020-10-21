@@ -4,6 +4,8 @@
 
 **Space**: 100TB
 
+**Transfer**: See all the options for high-speed data transfers to/from Gladstone, local and Dropbox locations: [confluence docs](https://confluence.gladstone.org/confluence/display/WYN/Moving+files+between+Gladstone+and+Wynton).
+
 **Usage**: 
 * IMPORTANT: Wynton storage is _**NOT**_ backed up. If your data are important, do not keep the only copy on Wynton.
 * Working-set copies of research data, intermediary data, and results waiting to be transferred back to Gladstone.
