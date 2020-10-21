@@ -7,6 +7,8 @@ If you prefer a GUI tool, you can use any number of FTP client apps to transfer 
 
 The FTP connection hostname would be a Wynton transfer node: `dt1.wynton.ucsf.edu`  or `dt2.wynton.ucsf.edu`.
 
+**Note**: Gladstone user have additional options for high-speed data transfers to/from Gladstone, local and Dropbox locations: [See internal confluence docs](https://confluence.gladstone.org/confluence/display/WYN/Moving+files+between+Gladstone+and+Wynton).
+
 ## RSYNC
 By command line, you can transfer files from any machine to your Wynton home directory:
 
