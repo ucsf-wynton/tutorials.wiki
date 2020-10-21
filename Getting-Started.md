@@ -128,6 +128,7 @@ scp filename.tsv username@dt2.wynton.ucsf.edu:/wynton/scratch/my_own_space
   - have access to the outside internet
   - data transfer nodes each have 10 Gbps network connections and can be logged into directly like the login nodes. For comparison, the login nodes have 1 Gbps network connections
   - for large transfers, making use of Globus would be the preferred transfer method  
+  - Gladstone user have additional options for high-speed data transfers to/from Gladstone, local and Dropbox locations: [See internal confluence docs](https://confluence.gladstone.org/confluence/display/WYN/Moving+files+between+Gladstone+and+Wynton).
 - **compute nodes**
   - can not log in to compute nodes directly
   - the scheduler will send jobs to compute nodes
