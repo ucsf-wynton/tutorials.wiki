@@ -78,6 +78,7 @@ sftp>
     - Finding things
   
 ## Storage
+IMPORTANT: Wynton storage is _**NOT**_ backed up. If your data are important, do not keep the only copy on Wynton.
   - BeeGFS is the parallel file system used by Wynton. It is optimized for HPC
   - home directory
     - mounted under `/wynton/home` 
@@ -85,8 +86,7 @@ sftp>
   - group directory
     - mounted under `/wynton/group`
     - to check quota for group members `beegfs-ctl --getquota --git <group>`
-  - no backups are made in either home or group directories
-    - if the data is important, remember to back it up
+    - For example, 100TB of Gladstone space under /wynton/group/gladstone. [Here's how it works](Gladstone Group Storage).
   - Global scratch space
     - mounted as `/wynton/scratch` and is available as a shared directory from all Wynton nodes
     - If you are copying files that will only be needed temporarily, for example as input to a job, then you have the option of copying them directly to a global scratch space at `/wynton/scratch`. There is 492TiB of space available for this purpose.
