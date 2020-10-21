@@ -5,6 +5,7 @@
 **Space**: 100TB
 
 **Usage**: 
+* IMPORTANT: Wynton storage is NOT backed up. If your data are important, do not keep the only copy on Wynton.
 * Working-set copies of research data, intermediary data, and results waiting to be transferred back to Gladstone.
 * Shared software collections and reference libraries
 * Folder layout and their intended purpose:
