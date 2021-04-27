@@ -80,10 +80,10 @@ sftp>
 ## Storage
 IMPORTANT: Wynton storage is _**NOT**_ backed up. If your data are important, do not keep the only copy on Wynton.
   - BeeGFS is the parallel file system used by Wynton. It is optimized for HPC
-  - home directory
+  - Home directory
     - mounted under `/wynton/home` 
     - user home directory quotas are 500GiB
-  - group directory
+  - Group directory
     - mounted under `/wynton/group`
     - to check quota for group members `beegfs-ctl --getquota --git <group>`
     - For example, 100TB of Gladstone space under `/wynton/group/gladstone`. [Here's how it works](Gladstone-Group-Storage).
