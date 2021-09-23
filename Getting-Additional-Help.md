@@ -21,7 +21,7 @@ These are communal forums - feel free to ask questions, answer questions, and pa
 - [https://wynton.ucsf.edu/hpc](https://wynton.ucsf.edu/hpc)
 
 ## Email the Wynton HPC system administrators
-- send email to the Wynton System Administrators and Managers list: [wynton-admin@ucsf.edu](mailto:wynton-admin@ucsf.edu)
+- send email to the Wynton Team: [support@wynton.ucsf.edu](mailto:support@wynton.ucsf.edu)
 
 ## Slack
 - ucsf-wynton.slack.com workspace: <a href="https://ucsf-wynton.slack.com/">https://ucsf-wynton.slack.com</a><br>
@@ -30,17 +30,4 @@ These are communal forums - feel free to ask questions, answer questions, and pa
 ## ServiceNow
 - Open a support ticket by sending email to: [wynton-support@ucsf.edu](wynton-support@ucsf.edu)
 
-## Wynton help email list
-- Subscribe to the wynton-help mailing list: wynton-help@listsrv.ucsf.edu 
-  1. Go to the signup page
-  2. Click 'Subscribe or Unsubscribe'
-  3. Enter your full name & preferred email
-  4. Click the confirmation email that should arrive within a few minutes
-
-
----
-
-## Slurm
-- [Official Slurm support and development website - https://www.schedmd.com](https://www.schedmd.com/)
-- Slurm man pages (type `man slurm` when logged in to a Wynton host)
     
