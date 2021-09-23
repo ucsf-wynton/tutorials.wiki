@@ -97,4 +97,4 @@ Breaking that down:
 
 * Check the **error log**: unless otherwise specified, this will be in your directory you launched your job from and will be formatted as job script name followed by .e<jobid>
 * Check the **output log**: unless otherwise specified, this will be in your directory you launched your job from and will be formatted as job script name followed by .o<jobid>
-* Send an email to [wynton_admin@ucsf.edu](mailto:wynton_admin@ucsf.edu) for quick responses to Wynton questions.
+* Send an email to [support@wynton.ucsf.edu](mailto:support@wynton.ucsf.edu) for quick responses to Wynton questions.
