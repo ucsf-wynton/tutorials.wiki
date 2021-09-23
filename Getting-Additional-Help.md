@@ -4,7 +4,6 @@
 - [Email the Wynton HPC system administrators](#email-the-wynton-system-administrators)
 - [Slack](#slack)
 - [ServiceNow](#servicenow)
-- [Slurm](#slurm)
 
 These are communal forums - feel free to ask questions, answer questions, and participate in discussions.
 
